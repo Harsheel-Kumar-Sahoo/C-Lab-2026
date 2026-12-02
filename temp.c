@@ -1,41 +1,38 @@
 #include <stdio.h>
-
-struct employee {
-    int empno;
-    char name[30];
-    float basic_pay;
-};
+#include <string.h>
 
 int main(){
-    struct employee employ[50];
-    struct employee *ptr;
     int n;
-    
-    printf("Enter the number of employees: ");
+    printf("Enter the number of strings: ");
     scanf("%d", &n);
-
-    ptr = employ;
+    
+    char arr[n][100];
+    char (*ptr)[100] = arr;
 
     // read
     for (int i = 0; i < n; i++, ptr++) {
-        printf("\nEmployee %d\n", i + 1);
-        printf("Employee number: ");
-        scanf("%d", &ptr->empno);
-        // scanf("%d", &((*ptr).empno));
-        printf("Employee name: ");
-        scanf(" %[^\n]", ptr->name);
-        printf("Basic pay: ");
-        scanf("%f", &ptr->basic_pay);
+        printf("\nEnter the string %d:", i+1);
+        scanf(" %[^\n]", *ptr);
     }
 
-    ptr = employ;
+    ptr = arr;
+
+    // sort
+    for (int i = 0; i < n - 1; i++) {
+        for (int j = 0; j < n - i - 1; j++) {
+            if (strcmp(*(ptr + j), *(ptr + j + 1)) > 0) {
+                char temp[100];
+                strcpy(temp, *(ptr + j));
+                strcpy(*(ptr + j), *(ptr + j + 1));
+                strcpy(*(ptr + j + 1), temp);
+            }
+        }
+    }
+
     // print
-    printf("Details of all employees");
-    for (int i = 0; i < n; i++, ptr++) {
-        printf("\nEmployee %d\n", i + 1);
-        printf("Name: %s \n", ptr->name);
-        printf("Number: %d \n", ptr->empno);
-        printf("Basic pay: %f \n", ptr->basic_pay);
+    printf("\nSorted strings:\n");
+    for (int i = 0; i < n; i++) {
+        printf("%s\n", *(ptr + i));
     }
     return 0;
 }
