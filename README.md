@@ -58,6 +58,7 @@ Replace `Qx` with the relevant question file name (e.g., `Q1`, `Q2`).
 | Lab02 | *Loops in C* |
 | Lab03 | *Arrays & Further* |
 | Lab04 | *Strings* |
+| Lab05 | *Pointers & File Handling* |
 
 ## <img src="assets/icons/pin.svg" width="24" height="24" align="center" alt="" /> Notes
 

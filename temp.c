@@ -1,38 +1,38 @@
 #include <stdio.h>
-#include <string.h>
 
-int main(){
-    int n;
-    printf("Enter the number of strings: ");
-    scanf("%d", &n);
-    
-    char arr[n][100];
-    char (*ptr)[100] = arr;
+enum color { RED, GREEN, BLUE, YELLOW, WHITE, BLACK };
 
-    // read
-    for (int i = 0; i < n; i++, ptr++) {
-        printf("\nEnter the string %d:", i+1);
-        scanf(" %[^\n]", *ptr);
-    }
+int main()
+{
+    enum color c;
+    int choice;
 
-    ptr = arr;
+    printf("0-RED 1-GREEN 2-BLUE 3-YELLOW 4-WHITE 5-BLACK\n");
+    printf("Enter your choice: ");
+    scanf("%d", &choice);
+    c = (enum color)choice;
 
-    // sort
-    for (int i = 0; i < n - 1; i++) {
-        for (int j = 0; j < n - i - 1; j++) {
-            if (strcmp(*(ptr + j), *(ptr + j + 1)) > 0) {
-                char temp[100];
-                strcpy(temp, *(ptr + j));
-                strcpy(*(ptr + j), *(ptr + j + 1));
-                strcpy(*(ptr + j + 1), temp);
-            }
-        }
-    }
-
-    // print
-    printf("\nSorted strings:\n");
-    for (int i = 0; i < n; i++) {
-        printf("%s\n", *(ptr + i));
+    switch (c) {
+    case RED:
+        printf("RED = #FF0000\n");
+        break;
+    case GREEN:
+        printf("GREEN = #00FF00\n");
+        break;
+    case BLUE:
+        printf("BLUE = #0000FF\n");
+        break;
+    case YELLOW:
+        printf("YELLOW = #FFFF00\n");
+        break;
+    case WHITE:
+        printf("WHITE = #FFFFFF\n");
+        break;
+    case BLACK:
+        printf("BLACK = #000000\n");
+        break;
+    default:
+        printf("Invalid choice\n");
     }
     return 0;
 }
